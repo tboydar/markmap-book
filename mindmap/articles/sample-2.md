@@ -1,7 +1,7 @@
 # 心智圖
 
 ## 原本
-- gitmmind
+- GitMind
   - 優點
     - 線上編輯,方便使用
     - 自動排版
@@ -11,21 +11,21 @@
     - 轉移麻煩
 
 ## 替代方案
-- github page
+- GitHub Pages
   - 工具
     - [markmap.js](https://markmap.js.org/)
-    - hugo - 目錄使用
-    - [demo](https://csongs.github.io/markmap-book)
+    - Hugo - 目錄使用
+    - [範例 repo](https://github.com/tboydar/markmap-book)
   - 優點
     - 免費
     - 轉移方便
-    - hugo 很多[theme](https://themes.gohugo.io/)
+    - Hugo 很多[theme](https://themes.gohugo.io/)
   - 缺點
     - 編輯麻煩
-      - 寫一篇心智圖文件+hugo文章去嵌入
-      - github action build 要時間 ,同步到page也要時間
+      - 寫一篇心智圖文件+Hugo文章去嵌入
+      - GitHub Actions build 要時間,同步到 Pages 也要時間
     - 心智圖樣式少
     - 不能放圖片
   - TODO
-    - 心智圖markdown自動生成hugo文章
+    - 心智圖 Markdown 自動生成 Hugo 文章
     - 找喜歡的blog樣式😊
