@@ -1,6 +1,15 @@
-# markmap-book
+# markmap-book · 用 Markdown 建立心智圖網站
 
 用 Markdown 撰寫心智圖，透過 [markmap-cli](https://github.com/markmap/markmap) 批次轉換成可獨立瀏覽的 HTML，並搭配 [Hugo](https://gohugo.io/) 與 [Anatole](https://github.com/lxndrblz/anatole) 主題建立文章索引、說明頁與嵌入預覽。內容保留為純 Markdown，不依賴特定線上心智圖平台。
+
+## 先讀兩張範例
+
+| 心智圖來源 | Hugo 文章 |
+| --- | --- |
+| [向上管理](mindmap/articles/sample.md) | [向上管理（Manage up）](content/english/post/2022-01-24-markmapbook.md) |
+| [心智圖工具比較](mindmap/articles/sample-2.md) | [markmap + GitHub Pages](content/english/post/2022-01-17-manage-up.md) |
+
+只想閱讀內容，可直接開啟上表的 Markdown。若需要展開與收合節點的互動效果，再依下方步驟產生 HTML。
 
 ## 功能亮點
 
@@ -72,10 +81,10 @@ hugo --destination _book
 ### 3. 轉換心智圖
 
 ```bash
-./convertHtml.sh
+bash ./convertHtml.sh
 ```
 
-輸出位置會對應到：
+[轉換腳本](convertHtml.sh) 會依空白拆分檔案清單。專案路徑和 Markdown 檔名請避免空格。上述範例的輸出位置為
 
 ```text
 _book/mindmap/articles/my-topic.html
@@ -96,7 +105,7 @@ _book/mindmap/articles/my-topic.html
 
 1. 到 GitHub 的 **Actions** 頁面選擇 `build-and-deploy`。
 2. 執行 **Run workflow**。
-3. workflow 會建置 `_book`，並推送成 `gh-pages` 分支。
+3. [工作流程](.github/workflows/blank.yml) 會建置 `_book` 並強制推送至 `gh-pages`。執行前先確認該分支只存放可再生成的檔案。
 4. 在 GitHub Pages 設定使用 `gh-pages` 分支後，即可透過 GitHub Pages 網址瀏覽。
 
 此 workflow 使用 repository secret `PERSONAL_TOKEN` 推送部署分支；若 secret 不存在，部署步驟會失敗。
@@ -110,7 +119,7 @@ _book/mindmap/articles/my-topic.html
 - `menus.en.toml`：英文選單。
 - `params.toml`：作者、描述、大頭照、favicon、社群連結與 Anatole 主題參數。
 
-若 fork 或重新命名 repo，請確認 `config/_default/config.toml` 的 `baseURL` 與實際 GitHub Pages 網址一致；當 `baseURL` 中的帳號與目前 repo 擁有者不同時，部署到自己的帳號前需要調整。
+[config.toml](config/_default/config.toml) 目前沿用原始範例的 `csongs.github.io` 網址。部署前請將 `baseURL` 改為自己的 Pages 網址，並同步核對文章中的 iframe 路徑。
 
 ## 常見問題
 
@@ -136,19 +145,7 @@ git submodule update --init --recursive
 
 ## 更換 Hugo 主題
 
-```bash
-git submodule add <主題 git URL> themes/<主題名稱>
-cp -a themes/<主題名稱>/exampleSite/* .
-```
-
-以 Anatole 為例：
-
-```bash
-git submodule add https://github.com/lxndrblz/anatole.git themes/anatole
-cp -a themes/anatole/exampleSite/* .
-```
-
-更換主題後，需再依新主題文件調整 `config/_default/` 與內容 front matter。
+目前使用 [Anatole](https://github.com/lxndrblz/anatole)，來源記錄在 [.gitmodules](.gitmodules)。更換時請為新主題建立獨立目錄，先在另一份工作目錄比較範例設定，再合併需要的選單、語言和文章 front matter。直接將 `exampleSite` 複製到根目錄可能覆蓋已編輯的文章。
 
 ## 授權
 
