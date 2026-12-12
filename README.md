@@ -121,6 +121,19 @@ _book/mindmap/articles/my-topic.html
 
 [config.toml](config/_default/config.toml) 目前沿用原始範例的 `csongs.github.io` 網址。部署前請將 `baseURL` 改為自己的 Pages 網址，並同步核對文章中的 iframe 路徑。
 
+## 文章有載入，心智圖卻是空白？
+
+從專案根目錄執行以下兩行，逐段比對來源和建置結果。第二行須在轉換完成後執行。
+
+```sh
+find mindmap -maxdepth 3 -type f -name '*.md' ! -name '._*' -print
+test -s _book/mindmap/articles/sample.html && echo 'sample.html OK'
+```
+
+1. 清單應含 `mindmap/articles/sample.md` 和 `mindmap/articles/sample-2.md`。若額外多套兩層目錄，例如 `mindmap/articles/2026/notes/day.md`，檔案深度為 4，會超過[轉換腳本](convertHtml.sh)的掃描上限。
+2. 找得到來源卻沒有輸出時，檢查完整路徑是否含空白。[ShellCheck 的字詞分割範例](https://www.shellcheck.net/wiki/SC2086)解釋了 `for filename in $filelist` 可能如何拆開檔名。
+3. 輸出正常時，直接開啟[範例文章](content/english/post/2022-01-24-markmapbook.md)指定的 `/markmap-book/mindmap/articles/sample.html`。若只有公開網址回傳 404，檢查 Pages 的專案路徑前綴是否還叫 `/markmap-book/`。
+
 ## 常見問題
 
 ### 為什麼 `themes/anatole` 是空的？
